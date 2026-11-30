@@ -68,8 +68,9 @@ preview/slide_preview.png + meta.json
 ## 3. 配套文件清单
 
 - `references/template_invariants.json`：机器可读的全本硬骨架参数、语义配色 Token 与构图模式库。
+- `scripts/studio_server.py`：**一体化 PPT Live Studio 后端**（支持全部页码自由切换 + 按需 COM 渲染缓存 + 直连 DeepSeek API 侧边栏 + 一键执行 Python 代码 / 自动体检 / 撤销回滚）。
+- `assets/studio.html`：双栏 Studio 前端界面（左侧多页高清预览大屏 + 体检详情抽屉；右侧 DeepSeek 直连对话栏，支持 `deepseek-chat` / `deepseek-reasoner` 切换、Token 统计与一键应用修改）。
 - `scripts/audit_slide.py`：非限制性硬底线自动体检脚本（不限制创意，只拦截越界、重叠、导语偏移、小字号、隐藏 XML）。
 - `scripts/ppt_primitives.py`：可组合排版积木（配色常量、`set_run`、`add_divider`、`add_equation_panel`、`add_kv_grid`、`add_numbered_card_list`、`remove_alternate_content`）。
-- `scripts/export_slide.py`：后台无窗 PowerPoint COM 1080p 导出 + 原子更新 `meta.json`。
-- `scripts/preview_server.py`：本地实时看板 HTTP 服务启动器（默认 `127.0.0.1:8765`）。
-- `assets/index.html`：暗色无闪烁自动刷新前端页面。
+- `scripts/export_slide.py`：线程安全（`CoInitialize`）后台无窗 PowerPoint COM 1080p 导出。
+- `scripts/preview_server.py` & `assets/index.html`：极简只读热刷新预览看板（轻量模式）。

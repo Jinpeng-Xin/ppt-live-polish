@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import time
+import pythoncom
 import win32com.client
 
 
@@ -25,9 +26,11 @@ def export_slide(
     final_png = os.path.join(out_dir_abs, filename)
     meta_path = os.path.join(out_dir_abs, "meta.json")
 
-    ppt = win32com.client.DispatchEx("PowerPoint.Application")
+    pythoncom.CoInitialize()
+    ppt = None
     pres = None
     try:
+        ppt = win32com.client.DispatchEx("PowerPoint.Application")
         # Open(FileName, ReadOnly=True, Untitled=False, WithWindow=False)
         pres = ppt.Presentations.Open(pptx_abs, True, False, False)
         slide = pres.Slides(slide_num)
@@ -40,10 +43,12 @@ def export_slide(
                 pres.Close()
             except Exception:
                 pass
-        try:
-            ppt.Quit()
-        except Exception:
-            pass
+        if ppt is not None:
+            try:
+                ppt.Quit()
+            except Exception:
+                pass
+        pythoncom.CoUninitialize()
 
     os.replace(tmp_png, final_png)
     if write_meta:
