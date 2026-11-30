@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPT 实时渲染预览看板</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #141619;
+      color: #e5e7eb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      height: 44px;
+      padding: 0 16px;
+      background: #1d2025;
+      border-bottom: 1px solid #2c313a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .left { display: flex; align-items: center; gap: 12px; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+    .badge {
+      background: #2a2f38;
+      color: #93c5fd;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .meta { color: #9ca3af; }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: auto;
+    }
+    #slide-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.12s ease;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="left">
+      <span class="dot" id="status-dot"></span>
+      <span class="badge" id="slide-label">第 -- 页</span>
+      <span id="file-label">等待渲染...</span>
+    </div>
+    <div class="meta" id="time-label">自动热刷新已开启（0.8s）</div>
+  </header>
+  <main>
+    <img id="slide-img" alt="Slide Preview" />
+  </main>
+
+  <script>
+    let currentVersion = null;
+    const imgEl = document.getElementById("slide-img");
+    const slideLabel = document.getElementById("slide-label");
+    const fileLabel = document.getElementById("file-label");
+    const timeLabel = document.getElementById("time-label");
+    const dotEl = document.getElementById("status-dot");
+
+    async function poll() {
+      try {
+        const res = await fetch("meta.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const meta = await res.json();
+        dotEl.style.background = "#22c55e";
+        if (meta.version !== currentVersion) {
+          const nextUrl = "slide_preview.png?v=" + meta.version;
+          const loader = new Image();
+          loader.onload = () => {
+            imgEl.src = nextUrl;
+            currentVersion = meta.version;
+            slideLabel.textContent = `第 ${meta.slide} 页`;
+            fileLabel.textContent = meta.file;
+            timeLabel.textContent = `最近渲染: ${meta.updated_at}（自动热刷新）`;
+          };
+          loader.src = nextUrl;
+        }
+      } catch (e) {
+        dotEl.style.background = "#ef4444";
+      }
+    }
+
+    poll();
+    setInterval(poll, 800);
+  </script>
+</body>
+</html>
