@@ -65,15 +65,21 @@
     }
   },
   "design_tokens": {
+    "strict_5_colors_only": true,
     "primary_blue": "#0070C0",
     "navy_border": "#004A8F",
     "semantic_crimson": "#C00000",
-    "ink_dark": "#111827",
-    "text_muted": "#374151",
-    "equation_bg": "#F3F8FD",
-    "equation_border": "#C8DDF0",
-    "hairline_divider": "#E2EBF5",
-    "white": "#FFFFFF"
+    "pure_black_text": "#000000",
+    "white": "#FFFFFF",
+    "banned_effects": [
+      "gradient_fills",
+      "drop_shadows",
+      "short_accent_underlines",
+      "decorative_hairline_dividers",
+      "off_palette_gray_or_slate_text",
+      "pill_badges_and_watermark_numbers",
+      "fragmented_micro_textboxes"
+    ]
   },
   "creative_layout_patterns": [
     {
