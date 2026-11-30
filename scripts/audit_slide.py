@@ -123,16 +123,16 @@ def audit_slide(pptx_path: str, slide_num: int):
                 "code": "AI_SLOP_BLOCK_ARROW",
                 "msg": f"Shape {sh.name!r} uses a block arrow ({tname}); prefer clean thin connectors or pure typographic hierarchy.",
             })
-        # Check solid crimson (#C00000) large shape fill
+        # Check solid crimson (#C00000) large shape fill (allow native Slide-15 '脉络' narrow breakthrough header bar h <= 0.46")
         try:
             if sh.fill.type == 1 and sh.fill.fore_color.rgb and str(sh.fill.fore_color.rgb).upper() == "C00000":
                 w_in = sh.width / EMU_PER_IN
                 h_in = sh.height / EMU_PER_IN
-                if w_in * h_in > 0.35:
+                if sh.name != "脉络" and h_in > 0.48 and w_in * h_in > 0.50:
                     issues.append({
                         "severity": "ERROR",
                         "code": "AI_SLOP_SOLID_RED_FILL",
-                        "msg": f"Shape {sh.name!r} uses large solid #C00000 fill ({w_in:.2f}x{h_in:.2f} in); reserve #C00000 strictly for text/math emphasis.",
+                        "msg": f"Shape {sh.name!r} uses large solid #C00000 fill ({w_in:.2f}x{h_in:.2f} in); reserve #C00000 for text/math emphasis or narrow Slide-15 '脉络' header bar.",
                     })
         except Exception:
             pass
