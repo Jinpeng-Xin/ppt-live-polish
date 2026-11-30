@@ -74,6 +74,7 @@ preview/slide_preview.png + meta.json
 
 ## 3. 配套文件清单
 
+- `mcp_server/powerpoint_com_mcp.py` & `mcp_server/README.md`：**`powerpoint-com` 本地 COM MCP Server**（直接附着桌面运行中的 PowerPoint 窗口实时修改，支持多色渐变、阴影、柔化边缘、原生 OMML 复制、动画与 `Ctrl+Z` 撤销，无文件锁）。
 - `references/template_invariants.json`：机器可读的全本硬骨架参数、语义配色 Token 与构图模式库。
 - `scripts/studio_server.py`：**一体化 PPT Live Studio 后端**（支持全部页码自由切换 + 按需 COM 渲染缓存 + 直连 DeepSeek API 侧边栏 + 一键执行 Python 代码 / 自动体检 / 撤销回滚）。
 - `assets/studio.html`：双栏 Studio 前端界面（左侧多页高清预览大屏 + 体检详情抽屉；右侧 DeepSeek 直连对话栏，支持 `deepseek-chat` / `deepseek-reasoner` 切换、Token 统计与一键应用修改）。
