@@ -105,6 +105,42 @@ def audit_slide(pptx_path: str, slide_num: int):
         if sh.has_text_frame and sh.text_frame.text.strip() and sh.name not in ("卡片",):
             text_boxes.append((sh.name, (l, t, r, b), sh.text_frame.text.strip()[:25]))
 
+    # 2.5 Anti-AI-Slop structural checks (ban SaaS rounded bento grids, solid red banners, block arrows)
+    rounded_count = 0
+    for sh in slide.shapes:
+        if sh.name in ("标题", "导语", "卡片", "卡片标题", "结论"):
+            continue
+        auto_type = getattr(sh, "auto_shape_type", None)
+        tname = str(auto_type) if auto_type is not None else ""
+        if "ROUNDED_RECTANGLE" in tname:
+            rounded_count += 1
+        if "ARROW" in tname:
+            issues.append({
+                "severity": "WARN",
+                "code": "AI_SLOP_BLOCK_ARROW",
+                "msg": f"Shape {sh.name!r} uses a block arrow ({tname}); prefer clean thin connectors or pure typographic hierarchy.",
+            })
+        # Check solid crimson (#C00000) large shape fill
+        try:
+            if sh.fill.type == 1 and sh.fill.fore_color.rgb and str(sh.fill.fore_color.rgb).upper() == "C00000":
+                w_in = sh.width / EMU_PER_IN
+                h_in = sh.height / EMU_PER_IN
+                if w_in * h_in > 0.35:
+                    issues.append({
+                        "severity": "ERROR",
+                        "code": "AI_SLOP_SOLID_RED_FILL",
+                        "msg": f"Shape {sh.name!r} uses large solid #C00000 fill ({w_in:.2f}x{h_in:.2f} in); reserve #C00000 strictly for text/math emphasis.",
+                    })
+        except Exception:
+            pass
+
+    if rounded_count >= 3:
+        issues.append({
+            "severity": "ERROR",
+            "code": "AI_SLOP_ROUNDED_BENTO",
+            "msg": f"Detected {rounded_count} rounded-rectangle sub-cards/pills; avoid AI Bento-grid cards and pill badges, use crisp sharp-cornered white frames.",
+        })
+
     # 3. Severe text-box overlap check
     for i in range(len(text_boxes)):
         for j in range(i + 1, len(text_boxes)):
