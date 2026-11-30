@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.1.0",
+  "design_philosophy": "Hard Frame + Flexible Canvas: lock global header/lead/palette/typography invariants for seamless slide-to-slide continuity, while leaving the content zone open for creative layout composition.",
+  "canvas": {
+    "width_in": 13.333,
+    "height_in": 7.500,
+    "aspect_ratio": "16:9"
+  },
+  "hard_invariants": {
+    "header_title": {
+      "shape_name": "标题",
+      "left_in": 0.42,
+      "top_in": 0.25,
+      "width_in": 10.22,
+      "height_in": 0.72,
+      "font_family": "微软雅黑",
+      "main_size_pt": 36.0,
+      "subtitle_size_pt": 24.0,
+      "line_spacing_pct": 100
+    },
+    "lead_paragraph": {
+      "shape_name": "导语",
+      "left_in": 0.43,
+      "top_in": 1.14,
+      "width_in": 12.47,
+      "font_family": "微软雅黑",
+      "size_pt": 27.0,
+      "bold": true,
+      "line_spacing_pct": 114,
+      "max_lines": 2,
+      "recommended_chars_2_lines": [42, 60],
+      "highlight_rule": "Highlight 1-2 core concepts in #C00000 with NO extra spaces around Chinese highlight spans."
+    },
+    "card_header": {
+      "shape_name": "卡片标题",
+      "font_family": "微软雅黑",
+      "size_pt": 20.0,
+      "bold": true,
+      "line_spacing_pct": 120,
+      "height_in_range": [0.47, 0.56],
+      "fill_hex": "#0070C0",
+      "text_hex": "#FFFFFF"
+    },
+    "bottom_conclusion_banner_optional": {
+      "shape_name": "结论",
+      "left_in": 0.0,
+      "top_in": 6.71,
+      "width_in": 13.333,
+      "height_in": 0.79,
+      "size_pt": 28.0
+    },
+    "safe_content_zone": {
+      "left_in": 0.42,
+      "right_in": 12.92,
+      "top_after_1line_lead_in": 1.85,
+      "top_after_2line_lead_in": 2.36,
+      "bottom_no_banner_in": 6.98,
+      "bottom_with_banner_in": 6.55
+    },
+    "typography_floor": {
+      "min_body_pt": 14.0,
+      "min_annotation_pt": 12.0,
+      "chinese_font": "微软雅黑",
+      "math_font": "Cambria Math"
+    }
+  },
+  "design_tokens": {
+    "primary_blue": "#0070C0",
+    "navy_border": "#004A8F",
+    "semantic_crimson": "#C00000",
+    "ink_dark": "#111827",
+    "text_muted": "#374151",
+    "equation_bg": "#F3F8FD",
+    "equation_border": "#C8DDF0",
+    "hairline_divider": "#E2EBF5",
+    "white": "#FFFFFF"
+  },
+  "creative_layout_patterns": [
+    {
+      "id": "dual_card_balanced",
+      "summary": "左右等高双栏卡片（左 6.39\" + 右 5.89\"，或按内容权重 4:6 / 3:7 切分），适合‘理论结构+核心优势’、‘方法+算例’对比。"
+    },
+    {
+      "id": "multi_column_pipeline",
+      "summary": "3~4 栏并列流程卡片 + 顶部步骤节点（01/02/03/04）+ 可选底部结论横幅，适合总体思路、技术路线、阶段演进。"
+    },
+    {
+      "id": "top_formula_bottom_split",
+      "summary": "上方宽幅核心方程/核心命题带，下方左右分栏展开性质剖析与推导/工程含义。"
+    },
+    {
+      "id": "visual_left_analysis_right",
+      "summary": "左侧高清机理图/拓扑示意图/仿真云图，右侧结构化键值表或编号要点解读。"
+    },
+    {
+      "id": "free_creative_canvas",
+      "summary": "任意自定义构图（矩阵、时间轴、闭环反馈图、三流耦合图等），只要严格遵守 hard_invariants 与 design_tokens。"
+    }
+  ]
+}
