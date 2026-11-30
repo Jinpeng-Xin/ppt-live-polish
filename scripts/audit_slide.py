@@ -110,7 +110,10 @@ def audit_slide(pptx_path: str, slide_num: int):
     for sh in slide.shapes:
         if sh.name in ("标题", "导语", "卡片", "卡片标题", "结论"):
             continue
-        auto_type = getattr(sh, "auto_shape_type", None)
+        try:
+            auto_type = sh.auto_shape_type
+        except Exception:
+            auto_type = None
         tname = str(auto_type) if auto_type is not None else ""
         if "ROUNDED_RECTANGLE" in tname:
             rounded_count += 1
