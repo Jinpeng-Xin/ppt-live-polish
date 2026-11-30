@@ -469,6 +469,64 @@ def run_com_script(code: str, slide_num: int = 0, presentation_name: str = "") -
 
 
 @mcp.tool()
+def add_equation(
+    slide_num: int,
+    equation_text: str,
+    left_in: float,
+    top_in: float,
+    width_in: float = 5.0,
+    height_in: float = 0.8,
+    font_size_pt: float = 20.0,
+    color_hex: str = "#000000",
+    align: str = "center",
+    presentation_name: str = "",
+) -> str:
+    """Insert a math equation textbox in PowerPoint (Cambria Math, optionally converting UnicodeMath to native OMML)."""
+    pythoncom.CoInitialize()
+    try:
+        ppt = _get_ppt()
+        pres = _get_pres(ppt, presentation_name)
+        slide = _get_slide(ppt, pres, slide_num)
+
+        tb = slide.Shapes.AddTextbox(
+            1, left_in * PT_PER_IN, top_in * PT_PER_IN, width_in * PT_PER_IN, height_in * PT_PER_IN
+        )
+        tb.Line.Visible = 0
+        tb.Fill.Visible = 0
+        tf = tb.TextFrame2
+        tf.WordWrap = -1
+        tr = tf.TextRange
+        tr.Text = equation_text
+        tr.Font.Name = "Cambria Math"
+        tr.Font.NameAscii = "Cambria Math"
+        tr.Font.Size = float(font_size_pt)
+        tr.Font.Bold = -1
+        tr.Font.Fill.ForeColor.RGB = hex_to_bgr(color_hex)
+        tr.ParagraphFormat.Alignment = ALIGN_MAP.get(align.lower(), 2)
+
+        # Attempt native OMML conversion via PowerPoint MathZones if available
+        omml_converted = False
+        try:
+            pres.Windows.Item(1).Activate()
+            ppt.ActiveWindow.View.GotoSlide(slide.SlideIndex)
+            tb.Select()
+            tr.Select()
+            ppt.CommandBars.ExecuteMso("EquationInsertNew")
+            omml_converted = True
+        except Exception:
+            pass
+
+        return json.dumps({
+            "ok": True,
+            "slide": slide.SlideIndex,
+            "shape_name": tb.Name,
+            "omml_converted": omml_converted,
+        }, ensure_ascii=False)
+    finally:
+        pythoncom.CoUninitialize()
+
+
+@mcp.tool()
 def export_slide_image(
     slide_num: int = 0,
     output_path: str = "",
