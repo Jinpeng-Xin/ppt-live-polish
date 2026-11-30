@@ -469,6 +469,30 @@ def run_com_script(code: str, slide_num: int = 0, presentation_name: str = "") -
 
 
 @mcp.tool()
+def export_slide_image(
+    slide_num: int = 0,
+    output_path: str = "",
+    width: int = 1920,
+    height: int = 1080,
+    presentation_name: str = "",
+) -> str:
+    """Export the live active or specified slide to a high-res PNG directly from PowerPoint for visual inspection."""
+    import os
+    pythoncom.CoInitialize()
+    try:
+        ppt = _get_ppt()
+        pres = _get_pres(ppt, presentation_name)
+        slide = _get_slide(ppt, pres, slide_num)
+        if not output_path:
+            output_path = os.path.join(os.path.dirname(pres.FullName), f"_slide_{slide.SlideIndex}_preview.png")
+        os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
+        slide.Export(os.path.abspath(output_path), "PNG", int(width), int(height))
+        return json.dumps({"ok": True, "slide": slide.SlideIndex, "output_path": os.path.abspath(output_path)}, ensure_ascii=False)
+    finally:
+        pythoncom.CoUninitialize()
+
+
+@mcp.tool()
 def save_presentation(presentation_name: str = "") -> str:
     """Save the currently open presentation in PowerPoint directly (zero file-lock errors)."""
     pythoncom.CoInitialize()
