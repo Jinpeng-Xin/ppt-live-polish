@@ -1,60 +1,45 @@
 ---
 name: ppt-live-polish
-description: Academic & engineering PowerPoint (.pptx) design principles and live COM authoring skill. Separates global deck-wide invariants (header/lead geometry, all-bold YaHei typography, restrained native palette, anti-AI-slop discipline, mandatory screenshot QA) from content-driven, non-repetitive slide composition. Supports real-time desktop PowerPoint editing via powerpoint-com MCP with native gradients and OMML equations.
+description: Modular academic & engineering PowerPoint (.pptx) authoring system and live desktop COM workflow (v3.0). Decomposes slide creation into 5 extensible pillars: Visual DNA, Content-Driven Layout Archetypes, Native OMML Math Typography, Diagram & Gradient-Arrow Geometry, and Anti-AI-Slop Screenshot QA. Supports real-time desktop PowerPoint editing via powerpoint-com MCP.
 ---
 
-# PPT Live Polish: 学术汇报全局设计原则与实时 COM 工作流（v2.0）
+# PPT Live Polish（v3.0 — 模块化可扩展架构）
 
-面向严肃学术与重大工程汇报的 PowerPoint 制作与精修 Skill。核心思想：**全局视觉语言严格统一，单页构图完全由内容逻辑驱动，相邻页绝不机械套用同一版式。**
-
----
-
-## 1. 全局通用原则（Global Invariants — 跨页永久复用）
-
-以下规则适用于整本 PPT 的每一页，保证翻页时具备稳定的学术厚重感：
-
-### 1.1 画布硬骨架（16:9，`13.333" × 7.500"`）
-- **页眉标题（`标题`）**：`pos=(0.42", 0.25")`, `sz=(10.22" × 0.72")`，`微软雅黑` 主标题 `36 pt`（`#0070C0`）+ 副标题 `24 pt`（`#C00000`），行距 `100%`。
-- **导语（`导语`）**：`pos=(0.43", 1.14")`, `width=12.47"`，`微软雅黑 27 pt Bold`（`#0070C0`），行距 `114%`，1–2 行，1–2 个核心词用 `#C00000` 高亮（中文高亮前后无多余空格）。
-- **页脚安全边界**：内容底边控制在 `y ≤ 7.02"`（无底部横幅）或避开右下角页码区（`x ≤ 12.78"`）；有全宽底部结论条时固定在 `y = 6.71"–7.50"`（`#0070C0`，`28 pt` 白+黄字）。
-
-### 1.2 字体与字重纪律
-- **全粗体 `微软雅黑`**：所有中文及常规英文必须同步设置 `Name = NameAscii = NameFarEast = "微软雅黑"`（同时覆盖 `TextFrame` 与 `TextFrame2` 的全部段落），且一律 **`Bold = -1`**——这是整本 PPT 视觉厚重感的基石。
-- **数学字体**：纯数学表达式使用粗体 `Cambria Math` 或 PowerPoint 原生 OMML 公式；已有原生 OMML 公式严禁重写破坏。
-- **字号与布局联动**：正文通常不低于 `16–18 pt`（大字极简页可用 `20–22 pt`），**调整字号时必须同步等比调整色块宽高、留白与箭头尺寸**，不可只改字号不调框。
-
-### 1.3 配色克制纪律
-- **核心 5 色**：主蓝 `#0070C0`、深蓝外框 `#003295`（`0.75 pt` 细框）、语义深红 `#C00000`（原则上仅用于文字/公式符号强调，不轻易铺大面积红底）、纯黑 `#000000`（全部正文，严禁自创浅灰/灰蓝杂色）、纯白 `#FFFFFF`。
-- **辅助填充**：浅蓝 `#E8F3FC`、中性灰 `#F2F2F2`、高对比黄字 `#FFFF00`（仅作深蓝实心块上的可选高亮）。
-- **原生渐变配方（仅在表达真实方向/演进时使用，优先 COM 克隆原生对象）**：
-  - 水平主推进：`#BDD7EE (0.0) → #0070C0 (1.0)`（`0°`）
-  - 纵向演进：`#F0F8FD (0.0) → #46B1E1 (0.78)`（`90°`）
-  - 浅蓝渐变行：`#F0F8FD (0.0) → #C1E5F5 (0.96)`（`0°`）
-
-### 1.4 反 AI 感底线（Anti-AI-Slop）
-- **严禁多余装饰件**：禁止投影阴影、禁止眉题下短蓝横线、禁止列表项间浅灰分隔线、禁止无逻辑意义的装饰箭头、禁止淡色水印编号（`01–04`）与碎文本框拼凑。
-- **严禁孤字与元话语**：杜绝单字掉行、行首标点、拆词折行；杜绝“衔接下页方程”等 PPT 旁白式元话语，每个字都服务于科学/工程实质内容。
+面向严肃学术与重大工程汇报的 PowerPoint 实时精修 Skill。核心设计原则：
+**全局视觉基因严格统一，单页构图完全由内容逻辑驱动，相邻页绝不机械套用同一版式，所有公式原生可编辑，每轮修改强制截图复验。**
 
 ---
 
-## 2. 内容驱动构图与去同构原则（Slide-Specific Composition）
+## 一、Skill 五大模块与 PPT 制作流水线
 
-**严禁把上一页用过的版式直接套到下一页。** 单页具体采用什么布局、放不放公式、用不用色块或渐变条，完全由当前页的学术内容决定：
+每一页学术/工程 PPT 的制作都可拆解为以下 **5 个正交、可独立扩展的模块**（详细规范按需加载 `references/` 对应文件）：
 
-| 页面内容类型 | 推荐构图思路（按需选用，相邻页错开） |
-| :--- | :--- |
-| **核心方程与数学推导页** | 上方居中黑框主方程 + 下方双栏白底原生卡（如第 18 页），保留 50%+ 留白，让公式做主角 |
-| **概念起源与优势综述页** | 双栏原生卡 + 简洁色块/渐变行提炼要点（如第 19 页），少公式、强归纳 |
-| **机理 / 拓扑 / 方法架构页** | 依据方法本身的数学/物理结构设计专属图示（如分层架构、正交原语、矩阵装配、物理机制图），**绝不为模仿而强套渐变条** |
-| **多阶段路线 / 总体思路页** | 顶部渐变推进轴 + 3–4 栏并列卡 + 底部结论条（如第 12、16 页） |
-| **三流 / 多要素并行对比页** | 横向通栏分层、矩阵对照或非对称图文对照（如第 15、22、24 页） |
-
-*(注：单页上用户的临时微调——如某页不用公式、某页用黄字标签——仅属于该页的局部选择，不应机械固化为全本每一页的死规则。)*
+| 阶段 | 核心模块 | 负责解决的问题 | 规范文件（可独立增量扩展） |
+| :--- | :--- | :--- | :--- |
+| **1** | **全局视觉基因** | 整本统一骨架、全粗体雅黑、大字号下限、克制 5 色与黄字高亮 | [01_visual_dna.md](references/01_visual_dna.md) |
+| **2** | **内容驱动构图** | 按本页科学逻辑选型，彻底去同构、杜绝相邻页撞脸 | [02_layout_archetypes.md](references/02_layout_archetypes.md) |
+| **3** | **原生 OMML 公式** | 出版级 Cambria Math 公式/矩阵、极简下标、名称前置合并文本框 | [03_math_omml_spec.md](references/03_math_omml_spec.md) |
+| **4** | **图示与渐变箭头** | 纯白虚线分层、等高主蓝黄字节点、统一比例渐变块箭头、流形曲线 | [04_diagram_arrows_spec.md](references/04_diagram_arrows_spec.md) |
+| **5** | **反 AI 感与 QA 闭环** | 零 AI 装饰件红线、COM 实时编辑、强制 1920×1080 截图逐项复验 | [05_anti_slop_and_qa.md](references/05_anti_slop_and_qa.md) |
 
 ---
 
-## 3. 实时 COM 制作与强制截图复验闭环
+## 二、执行总流程（Live COM Standard Operating Procedure）
 
-1. **实时操作**：通过 `powerpoint-com` MCP 直接连接桌面 PowerPoint（`run_com_script` / `clone_shape_from_slide` / `add_equation` / `save_presentation`），零文件锁、支持原生 `Ctrl+Z`。
-2. **强制截图自检**：每次修改并 `pres.Save()` 后，**必须导出当前页 1920×1080 PNG 并亲自查看**，核查重叠、孤字折行、字号溢出、页码避让与相邻页视觉节奏，发现问题当场修完并二次复验后再交付。
-3. **版本管理**：Skill 与脚本统一由 Git 管理，重大原则沉淀及时提交打标。
+1. **读上下文**：在动手改任意一页前，先查看前后 2–3 页标题与版式，确保本页在逻辑上承上启下、在版式上与相邻页明确错开。
+2. **定构图**：依据本页内容（方程推导 / 离散图 / 连续流形 / 多流耦合 / 流程判据 / 数值分层），从 `02_layout_archetypes.md` 选取或衍生专属构图，**禁止照抄上一页骨架**。
+3. **写公式与图示**：
+   - 全页所有数学符号（含节点名 $\Sigma_i(v_i)$、边标 $e_k$、矩阵、方程）统一走 PowerPoint 原生 OMML（`EquationInsertNew` + `EquationProfessional`），**严禁纯文本手拼上下标或 ASCII 公式**。
+   - “中文名称 + 公式”一律**名称在前、公式在后，合并进单个可整体拖动的文本框**；底部 `其中` 行亦合并为单个居中文本框。
+   - 箭头优先采用统一几何比例的原生线性渐变块箭头，或按内容需要选用简洁实心箭头，禁用粗陋斜线与细长针状箭头。
+4. **实时写入与保存**：通过 `powerpoint-com` MCP（`run_com_script` / `save_presentation`）直接在用户打开的桌面 PowerPoint 中编辑并 `pres.Save()`，随后切换刷新视图（`GotoSlide(n-1); GotoSlide(n)`）。
+5. **强制截图复验**：每次保存后必须导出当前页 `1920×1080 PNG` 并亲自目视核查（字号可读性、OMML 上下标/分式/缺失字形、重叠、孤字折行、页码避让、AI 感装饰残留），发现任何问题当场修完并二次复验后再交付。
+
+---
+
+## 三、可扩展维护约定
+
+- **换机构/换模板**：仅修改 `references/01_visual_dna.md` 与 `references/template_invariants.json`，无需改动其他模块。
+- **沉淀新版式**：每验证成功一类高水平学术构图，向 `references/02_layout_archetypes.md` 追加一条范式，并可选在 `examples/` 存档黄金脚本。
+- **沉淀公式/图形原语**：新发现的 PowerPoint COM 坑点（如 UTF-16 代理对长度、UnicodeMath 空格截断、`Adjustments[2]` 比例）统一沉淀进 `03_math_omml_spec.md`、`04_diagram_arrows_spec.md` 与 `scripts/ppt_primitives.py`。
+- **版本管理**：每次原则更新或模块扩展均按语义化版本提交 Git 并打 Tag，同步推送至云端仓库。
