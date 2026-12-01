@@ -27,7 +27,7 @@ description: Modular academic & engineering PowerPoint (.pptx) authoring system 
 ## 二、执行总流程（Live COM Standard Operating Procedure）
 
 1. **读上下文**：在动手改任意一页前，先查看前后 2–3 页标题与版式，确保本页在逻辑上承上启下、在版式上与相邻页明确错开。
-2. **定构图**：依据本页内容（方程推导 / 离散图 / 连续流形 / 多流耦合 / 流程判据 / 数值分层），从 `02_layout_archetypes.md` 选取或衍生专属构图，**禁止照抄上一页骨架**。
+2. **定构图（高自由度、内容驱动）**：明确“视觉基因锁死、空间结构完全自由”——先围绕**核心命题、对象自身数学/物理拓扑、听众视线动线、相邻页节奏错开**四个锚点设计专属构图（详见 `02_layout_archetypes.md`），**严禁把参考范式当固定模板或照抄上一页骨架**。
 3. **写公式与图示**：
    - 全页所有数学符号（含节点名 $\Sigma_i(v_i)$、边标 $e_k$、矩阵、方程）统一走 PowerPoint 原生 OMML（`EquationInsertNew` + `EquationProfessional`），**严禁纯文本手拼上下标或 ASCII 公式**。
    - “中文名称 + 公式”一律**名称在前、公式在后，合并进单个可整体拖动的文本框**；底部 `其中` 行亦合并为单个居中文本框。
